@@ -1,15 +1,16 @@
-text=input()
-reverse=text[::-1]
-reverse_compliment=""
 
-for ch in reverse:
-    if(ch=='A'):
-        reverse_compliment+='T'
-    elif(ch=='C'):
-        reverse_compliment+='G'
-    elif(ch=='G'):
-        reverse_compliment+='C'
-    elif(ch=='T'):
-        reverse_compliment+='A'
+pattern = input().strip()
 
-print(reverse_compliment)
+complement = ""
+
+for ch in pattern:
+    if ch == 'A':
+        complement += 'T'
+    elif ch == 'T':
+        complement += 'A'
+    elif ch == 'C':
+        complement += 'G'
+    else:
+        complement += 'C'
+
+print(complement[::-1])

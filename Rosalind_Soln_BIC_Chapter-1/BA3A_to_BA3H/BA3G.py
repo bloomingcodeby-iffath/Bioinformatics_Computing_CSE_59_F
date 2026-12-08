@@ -1,41 +1,53 @@
-##Eularian path, in degree n outdegree, start and end
 
-graph={}
-degree={}
+graph = {}
+degree = {}
+
 while True:
     try:
-        line=input()
+        line = input()
         if not line:
             break
-        node, neighbors=line.split(" -> ")
-        graph[node]=neighbors.split(",")
 
-        degree[node]=degree.get(neighbors,0)+1
+        node, neighbors = line.split(" -> ")
+        neighbors = neighbors.split(",")
+
+        graph[node] = neighbors
+
+        degree[node] = degree.get(node, 0) + len(neighbors)
+
         for n in neighbors:
-            degree[n]=degree.get(n,0)-1
-        
+            degree[n] = degree.get(n, 0) - 1
+
     except EOFError:
         break
-start=None
-end=None
+
+#start = next(iter(graph))
+
+start = None
+end = None
 
 for node in degree:
-    if degree[node]==1:
-        start=node
-    elif degree[node]==-1:
-        end=node
+    if degree[node] == 1:
+        start = node
+    elif degree[node] == -1:
+        end = node
 
-stack=[start]
-path=[]
+
+stack = [start]
+path = []
+
 while stack:
-    node=stack[-1]
+    node = stack[-1]
+
     if graph.get(node):
-        next_node=graph[node].pop()
+        next_node = graph[node].pop()
         stack.append(next_node)
+
     else:
         path.append(stack.pop())
-    
+
 path.reverse()
+
 print("->".join(path))
-print("Start node: ",start)
-print("End node: ",end)
+print("Start node:", start)
+print("End node:", end)
